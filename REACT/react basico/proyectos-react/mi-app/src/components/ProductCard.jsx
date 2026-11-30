@@ -1,10 +1,13 @@
 function ProductCard({imagen, nombre, precio}) {
-// no aplico props porque es muchas veces que deberia hacerlo asique encierro todo en un objeto JS.
+// desestructuro props: abro el objeto y saco imagen, nombre, precio para no 
+// escribir mas props. cada vez 
     return(
         <div>
             <img src={imagen} alt={nombre} />
             <h3>{nombre}</h3>
             <p>${precio.toLocaleString("es-CL")}</p>
+{/* toLocaleString es una funcion que me permite actualizar todo los precios
+con la forma $precio */}
         </div>
     );
 }
