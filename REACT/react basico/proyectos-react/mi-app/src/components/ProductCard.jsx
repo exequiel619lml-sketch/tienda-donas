@@ -1,3 +1,5 @@
+
+//Creo ProductCard.jsx para poder saber como se ve una tarjeta
 function ProductCard({imagen, nombre, precio}) {
 // desestructuro props: abro el objeto y saco imagen, nombre, precio para no 
 // escribir mas props. cada vez 

@@ -1,0 +1,15 @@
+import ProductCard from "./ProductCard";
+//Creo una funcion para poder repetir tarjetas que ya fueron creadas en ProductCard.jsx
+function ProductList ({productos}){
+
+    return(
+        <div>
+    {productos.map((producto) => (
+      // recorremos todos los productos con .map()
+    <ProductCard imagen={producto.imagen} nombre={producto.nombre} precio={producto.precio} key={producto.id} />
+    ))}
+        </div>
+    );
+}
+
+export default ProductList;
