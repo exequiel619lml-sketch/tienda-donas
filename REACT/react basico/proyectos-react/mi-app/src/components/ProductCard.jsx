@@ -7,7 +7,7 @@ function ProductCard({imagen, nombre, precio}) {
             <h3>{nombre}</h3>
             <p>${precio.toLocaleString("es-CL")}</p>
 {/* toLocaleString es una funcion que me permite actualizar todo los precios
-con la forma $precio */}
+al poner los puntos a los miles */}
         </div>
     );
 }

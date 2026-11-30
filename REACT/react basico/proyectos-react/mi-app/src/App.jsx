@@ -11,7 +11,7 @@ function App() {
     <>
       <Header nombretienda="Donas felices" eslogan="Sueña los sabores que quieras" />
       {productos.map((producto) => (
-    <ProductCard imagen={producto.imagen} nombre={producto.nombre} precio={producto.precio} />
+    <ProductCard imagen={producto.imagen} nombre={producto.nombre} precio={producto.precio} key={producto.id} />
     ))}
       
 
