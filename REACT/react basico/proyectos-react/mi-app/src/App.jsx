@@ -8,10 +8,10 @@ function App() {
   
   return (
     <>
-      <Header nombretienda="Donas felices" eslogan="Sueña los sabores que quieras" />
+      <Header nombreTienda="Donas felices" eslogan="Sueña los sabores que quieras" />
       <main>
         
-        <h2>Nuesto Menu</h2>
+        <h2>Nuestro Menú</h2>
         <ProductList productos={productos}/>
         
       </main>
