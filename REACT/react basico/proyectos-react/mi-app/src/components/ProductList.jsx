@@ -6,7 +6,7 @@ function ProductList ({productos, agregarAlCarrito}){
         <div className="grid">
     {productos.map((producto) => (
       // recorremos todos los productos con .map()
-    <ProductCard imagen={producto.imagen} nombre={producto.nombre} precio={producto.precio} key={producto.id} agregarAlCarrito={agregarAlCarrito}/>
+    <ProductCard imagen={producto.imagen} nombre={producto.nombre} precio={producto.precio} key={producto.id} agregarAlCarrito={agregarAlCarrito} id={producto.id} />
     ))}
         </div>
     );

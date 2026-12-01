@@ -11,7 +11,8 @@ function App() {
   const [cantidad, setCantidad] = useState(0);
   //se pone esta funcion const, antes de return de esta manera se crea una memoria para mostrarla en pantalla
   // con la funcion agregarAlCarrito() se crea un llamado a cambiar la memoria para cambiar el estado
-  function agregarAlCarrito() {
+  function agregarAlCarrito(producto) {
+    console.log(producto);
     setCantidad(cantidad + 1);
   }
   return (
@@ -21,7 +22,7 @@ function App() {
         <p>Carrito: {cantidad} productos</p>
         <h2>Nuestro Menú</h2>
         <ProductList productos={productos} agregarAlCarrito={agregarAlCarrito}/>
-        
+
       </main>
     </>
   );
