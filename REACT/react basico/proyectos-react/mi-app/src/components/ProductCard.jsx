@@ -4,7 +4,7 @@ function ProductCard({imagen, nombre, precio}) {
 // desestructuro props: abro el objeto y saco imagen, nombre, precio para no 
 // escribir mas props. cada vez 
     return(
-        <div>
+        <div className="card">
             <img src={imagen} alt={nombre} />
             <h3>{nombre}</h3>
             <p>${precio.toLocaleString("es-CL")}</p>
