@@ -2,12 +2,12 @@
 
 
 
-function Header({ nombretienda, eslogan }) {
+function Header({ nombreTienda, eslogan }) {
   return (
-    <div>
-      <h1>{nombretienda}</h1>
+    <header>
+      <h1>{nombreTienda}</h1>
       <p>{eslogan}</p>
-    </div>
+    </header>
   );
 }
 

@@ -3,7 +3,7 @@ import ProductCard from "./ProductCard";
 function ProductList ({productos}){
 
     return(
-        <div>
+        <div className="grid">
     {productos.map((producto) => (
       // recorremos todos los productos con .map()
     <ProductCard imagen={producto.imagen} nombre={producto.nombre} precio={producto.precio} key={producto.id} />
