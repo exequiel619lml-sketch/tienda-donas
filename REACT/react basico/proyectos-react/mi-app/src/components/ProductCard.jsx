@@ -10,6 +10,7 @@ function ProductCard({imagen, nombre, precio}) {
             <p>${precio.toLocaleString("es-CL")}</p>
 {/* toLocaleString es una funcion que me permite actualizar todo los precios
 al poner los puntos a los miles */}
+            <button onClick={() => console.log(nombre)}>Agregar</button>
         </div>
     );
 }

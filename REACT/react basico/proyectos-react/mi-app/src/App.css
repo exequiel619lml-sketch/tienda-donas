@@ -11,14 +11,23 @@ main {
   padding: 16px;
 }
 .card {
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  overflow: hidden;
-  padding-bottom: 16px;
+  border: 1px solid #ddd; /* border pone un gris claro alrededor*/
+  border-radius: 12px; /* border radius redondea la esquina*/
+  overflow: hidden; /* si algo se sale de la tarjeta hace que respete los bordes de la tarjeta*/
+  padding-bottom: 16px; /* crea un espacio para que el precio no quede pegado al borde*/
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+ /* box shadow genera un sombra suave que hace que la tarjeta flote*/
 }
 .card p {
-  font-weight: bold;
-  color: brown;
+  font-weight: bold; 
+  color: brown;   
+  /* pone el texto en negrita font-weight y color
+  pone el precio en otro color en este caso cafe */
 
+}
+.card button {
+  background-color: rgba(164, 197, 230, 0.543);
+  border-radius: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
 }
