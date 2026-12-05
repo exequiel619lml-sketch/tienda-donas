@@ -6,6 +6,9 @@
 .grid img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1/1;  /*imagen tendra 1 de ancho por 1 de alto */
+  object-fit: contain; /*llena todo el espacio sin deformarte aunque se corte un poco los bordes */
+  background-color: white;
 }
 main {
   padding: 16px;
@@ -30,4 +33,9 @@ main {
   border-radius: 12px;
   padding: 8px 16px;
   cursor: pointer;
+}
+.total {
+font-weight: bold;
+font-size: 20px;
+color: brown;
 }
