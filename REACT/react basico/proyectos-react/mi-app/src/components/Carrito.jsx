@@ -1,13 +1,21 @@
-
+const TELEFONO = "56930705970";
 function Carrito ({carrito}) {
 
 const total = carrito.reduce((suma,item) => suma + item.precio ,0);
 // la funcion .reduce me permite reducir todo a un solo valor, 
 //lo que hago es acomular(suma), las fichas(item) sumo el precio de las fichas y que empiece en 0
+function enviarPedido() {
+    const lineas = carrito.map((item) => "• " + item.nombre + " - $" + item.precio.toLocaleString ("es-CL") );
+    const mensaje = "🎯Hola! Quiero hacer este pedido:\n" + lineas.join("\n") + "\n\nTotal: $" + total.toLocaleString("es-CL");
+    const url = "https://wa.me/" + TELEFONO + "?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+    //window es la ventana del navegador .open(url,...) abre la direccion "_blank" esta abre una nueva pestaña
+    //para que la tienda siga abierta en otra pestaña
+}
     return (
         <section className="carrito">
             {/* el carrito ya muestra cuantos productos hay con .length */}
-            <h2>Tu pedido ({carrito.length})</h2> 
+            <h2>🛒Tu pedido ({carrito.length})</h2> 
             <ul>
              {/* el carrito ya muestra cuales son los productos con .map */}   
             {carrito.map((item, index) => (
@@ -17,6 +25,7 @@ const total = carrito.reduce((suma,item) => suma + item.precio ,0);
             ))}
             </ul>
             <p  className="total">Total: ${total.toLocaleString("es-Cl")}</p>
+            <button onClick={enviarPedido}> Pedir por WhatsApp</button>
         </section>
     )
 }
