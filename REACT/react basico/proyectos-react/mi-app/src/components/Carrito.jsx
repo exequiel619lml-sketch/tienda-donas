@@ -1,5 +1,5 @@
 const TELEFONO = "56930705970";
-function Carrito ({carrito}) {
+function Carrito ({carrito, quitarDelCarrito}) {
 
 const total = carrito.reduce((suma,item) => suma + item.precio ,0);
 // la funcion .reduce me permite reducir todo a un solo valor, 
@@ -12,33 +12,31 @@ function enviarPedido() {
     //window es la ventana del navegador .open(url,...) abre la direccion "_blank" esta abre una nueva pestaña
     //para que la tienda siga abierta en otra pestaña
 }
-    //Creo una condicion previa que dice que mi carrito esta vacio
-    if (carrito.length === 0 ) {
-        return (
-            <section className="carrito">
-                <h2>🛒Tu pedido ({carrito.length})</h2>
-                <p>Tu carrito esta vacío</p>
-            </section>
-            // repito el return de la seccion de abajo porque quiero que se aplique 
-            // el mismo estilo ademas es la respuesta que quiero evaluar con la pregunta
-            // carrito. length === 0
-        );
-    }
 
     return (
         <section className="carrito">
             {/* el carrito ya muestra cuantos productos hay con .length */}
             <h2>🛒Tu pedido ({carrito.length})</h2> 
+
+            {/* planteo un condicionante si el carrito esta vacio, si es
+            verdad el carrito dira que esta vacio y si no sera todo lo demas*/}
+            {carrito.length === 0 ? (
+                <p>Tu carrito está vacío</p>
+            ) : (
+                <>
             <ul>
              {/* el carrito ya muestra cuales son los productos con .map */}   
             {carrito.map((item, index) => (
             //  creo una linea donde con la etiqueta index muestro el nombre de la ficha un guion con signo peso 
             //  y el precio de esta ficha con formato chileno
-            <li key={index}> {item.nombre} - ${item.precio.toLocaleString ("es-CL")} </li>
+            <li key={index}> {item.nombre} - ${item.precio.toLocaleString ("es-CL")} 
+            <button onClick={() => quitarDelCarrito(index)}>❌</button></li>
             ))}
             </ul>
             <p  className="total">Total: ${total.toLocaleString("es-Cl")}</p>
             <button onClick={enviarPedido}> Pedir por WhatsApp</button>
+            </>
+            )}
         </section>
     )
 }
