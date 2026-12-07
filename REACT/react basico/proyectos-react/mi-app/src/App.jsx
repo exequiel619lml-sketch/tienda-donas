@@ -10,7 +10,8 @@ import Carrito from "./components/Carrito";
 function App() {
   
   const [carrito, setCarrito] = useState([]);
-  
+  const [categoriaElegida, setCategoriaElegida] = useState("Todas");
+
   function agregarAlCarrito(producto) {
     setCarrito([...carrito, producto]);
   }
@@ -25,7 +26,17 @@ function App() {
       <Header nombreTienda="Donas felices" eslogan="Sueña los sabores que quieras" />
       <main>
         <h2>Nuestro Menú</h2>
+
+      <div className="filtros">
+        <button onClick={() => setCategoriaElegida("Todas")}>Todas</button>
+        <button onClick={() => setCategoriaElegida("Donas")}>Donas</button>
+        <button onClick={() => setCategoriaElegida("Bebidas")}>Bebidas</button>
+        <button onClick={() => setCategoriaElegida("Papas fritas")}>Papas fritas</button>
+      </div>  
+        <p>Categoria elegida: {categoriaElegida}</p>
         <ProductList productos={productos} agregarAlCarrito={agregarAlCarrito}/>
+      
+
         <Carrito carrito={carrito} quitarDelCarrito={quitarDelCarrito}/>
       </main>
     </>

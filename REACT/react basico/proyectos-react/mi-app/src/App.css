@@ -39,3 +39,8 @@ font-weight: bold;
 font-size: 20px;
 color: brown;
 }
+.filtros {
+  display: flex;      /* pone a los hijos en una FILA */
+  gap: 8px;           /* espacio entre cada botón */
+  flex-wrap: wrap;    /* si no caben (celular), bajan a otra línea */
+}
