@@ -46,3 +46,8 @@ color: brown;
   gap: 8px;           /* espacio entre cada botón */
   flex-wrap: wrap;    /* si no caben (celular), bajan a otra línea */
 }
+.activo {
+  background-color: brown;      /*color de fondo */
+   color: white;                /*color de las letras */
+  font-weight: bold;              /* negrita */
+}

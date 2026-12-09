@@ -42,13 +42,14 @@ function App() {
         <h2>Nuestro Menú</h2>
 
       <div className="filtros">
-        <button onClick={() => setCategoriaElegida("Todas")}>Todas</button>
-        <button onClick={() => setCategoriaElegida("Donas")}>Donas</button>
-        <button onClick={() => setCategoriaElegida("Bebidas")}>Bebidas</button>
-        <button onClick={() => setCategoriaElegida("Papas fritas")}>Papas fritas</button>
+        <button className={categoriaElegida === "Todas" ? "activo" : ""} onClick={() => setCategoriaElegida("Todas")}>Todas</button>
+        {/* ¿La pizarra dice 'Todas'? Sí: clase activo. No: ninguna clase. Y al hacer clic, escribe 'Todas' en la pizarra." */}
+        <button className={categoriaElegida === "Donas" ? "activo" : ""} onClick={() => setCategoriaElegida("Donas")}>Donas</button>
+        <button className={categoriaElegida === "Bebidas" ? "activo" : ""} onClick={() => setCategoriaElegida("Bebidas")}>Bebidas</button>
+        <button className={categoriaElegida === "Papas fritas" ? "activo" : ""} onClick={() => setCategoriaElegida("Papas fritas")}>Papas fritas</button>
          {/* Cada plumon escribe una categoria nueva en la pizarra  */}
       </div>  
-
+      
         <ProductList productos={productosFiltrados} agregarAlCarrito={agregarAlCarrito}/>
         {/* productos son los productos que tengo en pantalla, productos Filtrados sera 
         la lista solo con productos filtrados*/}
