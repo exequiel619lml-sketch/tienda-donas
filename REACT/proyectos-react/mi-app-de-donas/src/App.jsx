@@ -5,10 +5,12 @@ import ProductList from "./components/ProductList";
 import "./App.css";
 import { useState } from "react";
 import Carrito from "./components/Carrito";
+//Esta sera una lista constante igual que la de telefono en carrito.jsx  para ser recorrida luego por .map()
+const categorias = ["Todas", "Donas", "Bebidas", "Papas fritas"];
 
 // Componente principal App que renderiza el componente Header 
 function App() {
-  
+
   const [carrito, setCarrito] = useState([]);
   // carrito es como lo que dice la pizarra liuego setCarrito es como dibujar en la pizarra y useState([]) es lo que quiero 
   //mostrar en la pizarra que es una lista vacia
@@ -42,12 +44,12 @@ function App() {
         <h2>Nuestro Menú</h2>
 
       <div className="filtros">
-        <button className={categoriaElegida === "Todas" ? "activo" : ""} onClick={() => setCategoriaElegida("Todas")}>Todas</button>
-        {/* ¿La pizarra dice 'Todas'? Sí: clase activo. No: ninguna clase. Y al hacer clic, escribe 'Todas' en la pizarra." */}
-        <button className={categoriaElegida === "Donas" ? "activo" : ""} onClick={() => setCategoriaElegida("Donas")}>Donas</button>
-        <button className={categoriaElegida === "Bebidas" ? "activo" : ""} onClick={() => setCategoriaElegida("Bebidas")}>Bebidas</button>
-        <button className={categoriaElegida === "Papas fritas" ? "activo" : ""} onClick={() => setCategoriaElegida("Papas fritas")}>Papas fritas</button>
-         {/* Cada plumon escribe una categoria nueva en la pizarra  */}
+
+         {categorias.map((categoria)=>(
+          <button key={categoria} className={categoriaElegida === categoria ? "activo" : ""} onClick={() => setCategoriaElegida(categoria)}>{categoria}</button>))}
+          {/* esta funcion map recorre la lista de categoria en la linea 9 y luego le agrega un key o llave para que 
+          esas categorias tenga una etiqueta luego pregunta ¿lo que esta en la pizarra es categoria? si es si dira activo
+          si es no dira texto vacio luego mediante onClick cada vez que toco el boton el plumon dibujara una categoria */}
       </div>  
       
         <ProductList productos={productosFiltrados} agregarAlCarrito={agregarAlCarrito}/>
