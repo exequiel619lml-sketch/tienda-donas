@@ -51,3 +51,41 @@ color: brown;
    color: white;                /*color de las letras */
   font-weight: bold;              /* negrita */
 }
+
+.carrito {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 16px;      /* espacio por dentro para que el texto no quede pegado al borde */
+  margin-top: 32px; /* espacio por fuera para separar de los productos*/
+  max-width: 400px; /* no mas ancho de 400px */
+  margin-left: auto; /* margin left y right centran, reparte el espacio que sobra a los lados */
+  margin-right: auto;
+}
+.carrito li {
+list-style: none;                    /* saca las viñetas de la lista */
+display: flex;                      /* pone elementos en una fila */
+justify-content: space-between;     /* empuja uno a cada extremo */
+border-bottom: 1px dashed #ddd; /* grosor, estilo, color */
+align-items: center;              /* alinear a la misma altura */
+padding: 8px 0;
+}
+.carrito li button {
+  background: none; /* sin fondo */
+  border: none;     /* sin borde */
+  cursor: pointer;  /* que se forme la manito al pasar */
+  font-size: 14px;  /* tamaño pequeño*/
+}
+.btn-whatsapp{
+  color:  white;
+  background-color: #25D366;
+  border-radius: 8px;
+  width: 100%;
+  padding: 14px;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+}
+.btn-whatsapp:hover{
+background-color: #1EBE5A; /* color verde se pondra cuando el cursorr este encima*/
+}

@@ -1,4 +1,4 @@
-const TELEFONO = "56930705970";
+const TELEFONO = "56930705970"; // es un telefono que tiene una constante que es mi numero
 function Carrito ({carrito, quitarDelCarrito}) {
 
 const total = carrito.reduce((suma,item) => suma + item.precio ,0);
@@ -34,7 +34,7 @@ function enviarPedido() {
             ))}
             </ul>
             <p  className="total">Total: ${total.toLocaleString("es-Cl")}</p>
-            <button onClick={enviarPedido}> Pedir por WhatsApp</button>
+            <button className="btn-whatsapp" onClick={enviarPedido}> Pedir por WhatsApp</button>
             </>
             )}
         </section>
