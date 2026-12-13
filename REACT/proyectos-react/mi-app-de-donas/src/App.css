@@ -76,6 +76,9 @@ padding: 8px 0;
   cursor: pointer;  /* que se forme la manito al pasar */
   font-size: 14px;  /* tamaño pequeño*/
 }
+.carrito ul {
+  padding: 0;
+}
 .btn-whatsapp{
   color:  white;
   background-color: #25D366;

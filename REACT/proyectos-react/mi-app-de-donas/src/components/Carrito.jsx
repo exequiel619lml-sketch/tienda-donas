@@ -1,9 +1,12 @@
 const TELEFONO = "56930705970"; // es un telefono que tiene una constante que es mi numero
 function Carrito ({carrito, quitarDelCarrito}) {
 
-const total = carrito.reduce((suma,item) => suma + item.precio * item.cantidad ,0);
 // la funcion .reduce me permite reducir todo a un solo valor, 
 //lo que hago es acomular(suma), las fichas(item) sumo el precio de las fichas y multiplico por cantidad de fichas y que empiece en 0
+const total = carrito.reduce((suma,item) => suma + item.precio * item.cantidad ,0);
+//"Cajera: empieza en 0, y en cada línea súmale cuántas hay" (ya no cuánto cuestan).
+const unidades = carrito.reduce((suma,item) => suma + item.cantidad ,0);
+
 function enviarPedido() {
     //la linea nueve se lee asi: pega •,  pega la ficha, pega el $, pega el precio, pega el texto "x", pega la cantidad
     const lineas = carrito.map((item) => "• " + item.nombre + " - $" + item.precio.toLocaleString ("es-CL") + " x" + item.cantidad );
@@ -17,7 +20,7 @@ function enviarPedido() {
     return (
         <section className="carrito">
             {/* el carrito ya muestra cuantos productos hay con .length */}
-            <h2>🛒Tu pedido ({carrito.length})</h2> 
+            <h2>🛒Tu pedido ({unidades})</h2> 
 
             {/* planteo un condicionante si el carrito esta vacio, si es
             verdad el carrito dira que esta vacio y si no sera todo lo demas*/}
