@@ -1,11 +1,12 @@
 const TELEFONO = "56930705970"; // es un telefono que tiene una constante que es mi numero
 function Carrito ({carrito, quitarDelCarrito}) {
 
-const total = carrito.reduce((suma,item) => suma + item.precio ,0);
+const total = carrito.reduce((suma,item) => suma + item.precio * item.cantidad ,0);
 // la funcion .reduce me permite reducir todo a un solo valor, 
-//lo que hago es acomular(suma), las fichas(item) sumo el precio de las fichas y que empiece en 0
+//lo que hago es acomular(suma), las fichas(item) sumo el precio de las fichas y multiplico por cantidad de fichas y que empiece en 0
 function enviarPedido() {
-    const lineas = carrito.map((item) => "• " + item.nombre + " - $" + item.precio.toLocaleString ("es-CL") );
+    //la linea nueve se lee asi: pega •,  pega la ficha, pega el $, pega el precio, pega el texto "x", pega la cantidad
+    const lineas = carrito.map((item) => "• " + item.nombre + " - $" + item.precio.toLocaleString ("es-CL") + " x" + item.cantidad );
     const mensaje = "Hola! Quiero hacer este pedido:\n" + lineas.join("\n") + "\n\nTotal: $" + total.toLocaleString("es-CL");
     const url = "https://wa.me/" + TELEFONO + "?text=" + encodeURIComponent(mensaje);
     window.open(url, "_blank");
@@ -29,7 +30,8 @@ function enviarPedido() {
             {carrito.map((item, index) => (
             //  creo una linea donde con la etiqueta index muestro el nombre de la ficha un guion con signo peso 
             //  y el precio de esta ficha con formato chileno
-            <li key={index}> {item.nombre} - ${item.precio.toLocaleString ("es-CL")} 
+            // le coloco x{item.cantidad} para agregar x1 a cada pedido
+            <li key={index}> {item.nombre} - ${item.precio.toLocaleString ("es-CL")} x{item.cantidad}
             <button onClick={() => quitarDelCarrito(index)}>❌</button></li>
             ))}
             </ul>

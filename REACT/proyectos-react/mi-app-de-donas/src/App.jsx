@@ -21,10 +21,21 @@ function App() {
 
  //la funcion agregarAlCarrito recibe producto como parametro eso quedaria en la mano de alguien que tocara un timbre una vez
  // que aprete el boton agregar en ProductCard
+ // lo que usamos es definir una variable y con la funcion find buscamos si esta disponible o no la ficha
+ //para ellos utilizamos la condicion que si item.id(cada ficha del carrito) es igual a producto.id(el producto que acabo de apretar)
  // luego lo que sucede es que setCarrito actua como plumon y agrega todo lo que tiene carrito en una lista y le agrega 
- //el producto nuevo
+ //el producto nuevo, ahora copia todo lo que esta en producto y le agrega una casilla llamada cantidad que comienza en 1
+ //se agrega una condicion if -else donde la constante yaEsta si es una ficha entra en if pero si
+ //la constante yaEsta no es ficha (undefined) entra en el else asi se sube el contador y/o se baja el contador de cada producto
+ //la linea 34 indica: Esta linea es el producto que acbo de apretar (item.id === producto.id   ?, si es si, 
+ //fotocopia la ficha y subele la cantidad en 1 { ...item, cantidad: item.cantidad + 1 } :, si es no, copiala tal cual (item)
   function agregarAlCarrito(producto) {
-    setCarrito([...carrito, producto]);
+    const yaEsta = carrito.find((item) => item.id === producto.id);
+    if (yaEsta) {
+    setCarrito(carrito.map((item) => item.id === producto.id ? {...item,cantidad: item.cantidad + 1}: item))
+    } else {
+    setCarrito([...carrito, {...producto, cantidad: 1}]);
+    }
   }
   //la funcion quitar del carrito usando filter solo pasaran elementos que 
   //cumplan la condicion aqui tenemos item"la ficha" luego i "su posicion" y 
