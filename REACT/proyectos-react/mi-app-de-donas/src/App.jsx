@@ -43,6 +43,18 @@ function App() {
   function quitarDelCarrito(index) {
     setCarrito(carrito.filter((item, i) => i !== index));
   } 
+//la funcion quitarUno sera un timbre, cuando alguien lo toque me va a entregar la ficha de la linea donde apretaron ➖, producto es esa ficha
+// el condicional pregunta si queda 1 sola (por ejemplo 1 fanta): si aprieto ➖ la linea debe desaparecer, porque no puede quedar en x0
+// si es SI: filter es un PORTERO que le pregunta a cada linea "¿tu id es distinto (!==) del que quiero borrar?"
+// las distintas pasan y la que quiero borrar se queda afuera = "quedate con todos MENOS con este"
+// si le queda MAS de 1 (else), con map paso la lista en limpio: a esta linea le bajo 1 y las demas quedan igual
+function quitarUno(producto) {
+    if (producto.cantidad === 1) {
+      setCarrito(carrito.filter((item) => item.id !== producto.id));
+    } else {
+      setCarrito(carrito.map((item) => item.id === producto.id ? {...item, cantidad: item.cantidad - 1} : item));
+    }
+  }
   const productosFiltrados = categoriaElegida === "Todas" ? productos : productos.filter((producto) => producto.categoria === categoriaElegida);
   //creo una variable llamado productosFiltrados, aplico filter para filtrar esos productos 
   //luego de esos productos ((producto) elijo categoria "producto.categoria" y les pregunto ¿es la categoria igual a categoria elegida?
@@ -68,7 +80,7 @@ function App() {
         la lista solo con productos filtrados*/}
       
 
-        <Carrito carrito={carrito} quitarDelCarrito={quitarDelCarrito} agregarAlCarrito= {agregarAlCarrito}/>
+        <Carrito carrito={carrito} quitarDelCarrito={quitarDelCarrito} agregarAlCarrito= {agregarAlCarrito} quitarUno= {quitarUno}/>
       </main>
     </>
   );
