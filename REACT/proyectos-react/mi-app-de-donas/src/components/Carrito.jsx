@@ -1,5 +1,5 @@
 const TELEFONO = "56930705970"; // es un telefono que tiene una constante que es mi numero
-function Carrito ({carrito, quitarDelCarrito}) {
+function Carrito ({carrito, quitarDelCarrito, agregarAlCarrito}) {
 
 // la funcion .reduce me permite reducir todo a un solo valor, 
 //lo que hago es acomular(suma), las fichas(item) sumo el precio de las fichas y multiplico por cantidad de fichas y que empiece en 0
@@ -34,7 +34,8 @@ function enviarPedido() {
             //  creo una linea donde con la etiqueta index muestro el nombre de la ficha un guion con signo peso 
             //  y el precio de esta ficha con formato chileno
             // le coloco x{item.cantidad} para agregar x1 a cada pedido
-            <li key={index}> {item.nombre} - ${item.precio.toLocaleString ("es-CL")} x{item.cantidad}
+            <li key={index}> {item.nombre} - ${item.precio.toLocaleString ("es-CL")} x{item.cantidad} 
+            <button onClick={() => agregarAlCarrito(item)}>➕</button>
             <button onClick={() => quitarDelCarrito(index)}>❌</button></li>
             ))}
             </ul>

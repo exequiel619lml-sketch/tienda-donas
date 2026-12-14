@@ -68,7 +68,7 @@ function App() {
         la lista solo con productos filtrados*/}
       
 
-        <Carrito carrito={carrito} quitarDelCarrito={quitarDelCarrito}/>
+        <Carrito carrito={carrito} quitarDelCarrito={quitarDelCarrito} agregarAlCarrito= {agregarAlCarrito}/>
       </main>
     </>
   );
