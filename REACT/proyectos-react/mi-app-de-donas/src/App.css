@@ -76,6 +76,9 @@ padding: 8px 0;
   cursor: pointer;  /* que se forme la manito al pasar */
   font-size: 14px;  /* tamaño pequeño*/
 }
+.carrito li button:first-of-type { /*el primer botón de cada línea */
+  margin-left: auto; /* el primer botón (➖) se empuja a la derecha y arrastra a los demás */
+}
 .carrito ul {
   padding: 0;
 }
